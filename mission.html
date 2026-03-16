@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Mission — Black Business Matters</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #c9a84c;
+        --gold-light: #e8c97a;
+        --gold-dark: #9a7a2e;
+        --black: #080808;
+        --dark: #0e0e0e;
+        --dark2: #161616;
+        --dark3: #1e1e1e;
+        --cream: #f5edd6;
+        --cream2: #ddd3b8;
+        --red: #c0392b;
+        --green: #1a6b3c;
+        --muted: #666;
+        --muted2: #888;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--black);
+        color: var(--cream);
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── CUSTOM CURSOR ── */
+      .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        mix-blend-mode: difference;
+      }
+      .cursor-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+        position: absolute;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s;
+      }
+      .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(201, 168, 76, 0.6);
+        position: absolute;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.3s,
+          height 0.3s,
+          border-color 0.3s;
+      }
+      body:has(a:hover) .cursor-ring,
+      body:has(button:hover) .cursor-ring {
+        width: 56px;
+        height: 56px;
+        border-color: var(--gold);
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.4rem 5rem;
+        background: linear-gradient(
+          to bottom,
+          rgba(8, 8, 8, 0.98) 0%,
+          transparent 100%
+        );
+      }
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--cream);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--cream2);
+        text-decoration: none;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a.active {
+        color: var(--gold);
+      }
+      .nav-links a.active::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--gold);
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-cta {
+        background: var(--gold);
+        color: var(--black);
+        padding: 0.6rem 1.5rem;
+        border-radius: 2px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .nav-cta:hover {
+        background: var(--gold-light);
+        transform: translateY(-1px);
+      }
+
+      /* ── MISSION HERO ── */
+      #mission-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 10rem 5rem 6rem;
+      }
+
+      /* Geometric background art */
+      .hero-geo {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .geo-circle-1 {
+        position: absolute;
+        right: -10%;
+        top: 10%;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        border: 1px solid rgba(201, 168, 76, 0.08);
+        animation: rotateSlow 40s linear infinite;
+      }
+      .geo-circle-1::before {
+        content: "";
+        position: absolute;
+        inset: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(201, 168, 76, 0.06);
+      }
+      .geo-circle-1::after {
+        content: "";
+        position: absolute;
+        inset: 100px;
+        border-radius: 50%;
+        border: 1px solid rgba(201, 168, 76, 0.04);
+      }
+      @keyframes rotateSlow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .geo-line {
+        position: absolute;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 168, 76, 0.2),
+          transparent
+        );
+        height: 1px;
+        width: 40%;
+        left: 0;
+      }
+      .geo-line:nth-child(2) {
+        top: 35%;
+        animation: slideRight 8s ease-in-out infinite;
+      }
+      .geo-line:nth-child(3) {
+        top: 60%;
+        animation: slideRight 8s 2s ease-in-out infinite;
+        width: 25%;
+      }
+      @keyframes slideRight {
+        0%,
+        100% {
+          transform: translateX(-10%);
+          opacity: 0.4;
+        }
+        50% {
+          transform: translateX(5%);
+          opacity: 1;
+        }
+      }
+
+      .pan-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(
+          to right,
+          var(--red) 33.3%,
+          #080808 33.3%,
+          #080808 66.6%,
+          var(--green) 66.6%
+        );
+      }
+
+      /* Large background text */
+      .hero-watermark {
+        position: absolute;
+        right: 3rem;
+        bottom: 3rem;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(8rem, 18vw, 18rem);
+        color: rgba(201, 168, 76, 0.03);
+        line-height: 1;
+        pointer-events: none;
+        letter-spacing: -0.03em;
+        user-select: none;
+      }
+
+      .mission-hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1300px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+      }
+
+      .hero-left {
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: slideIn 0.7s 0.2s forwards;
+      }
+      .hero-tag::before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      .hero-headline {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.5rem, 6vw, 6.5rem);
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: slideIn 0.9s 0.4s forwards;
+      }
+      .hero-headline em {
+        font-style: italic;
+        color: var(--gold);
+        display: block;
+      }
+      .hero-headline strong {
+        font-weight: 700;
+        color: var(--cream);
+        display: block;
+        -webkit-text-stroke: 1.5px rgba(201, 168, 76, 0.4);
+        color: transparent;
+      }
+
+      .hero-body {
+        font-size: 1.05rem;
+        color: var(--muted2);
+        line-height: 1.9;
+        max-width: 480px;
+        opacity: 0;
+        animation: slideIn 0.9s 0.7s forwards;
+      }
+
+      .hero-right {
+        position: relative;
+        opacity: 0;
+        animation: fadeIn 1.2s 0.5s forwards;
+      }
+
+      /* Mission statement card */
+      .mission-statement-card {
+        background: var(--dark2);
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        border-radius: 6px;
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .mission-statement-card::before {
+        content: '"';
+        position: absolute;
+        top: -1rem;
+        left: 1.5rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 12rem;
+        color: rgba(201, 168, 76, 0.06);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .mission-statement-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          to right,
+          var(--red),
+          var(--black) 30%,
+          var(--black) 70%,
+          var(--green)
+        );
+      }
+
+      .mission-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--cream);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+      .mission-quote em {
+        color: var(--gold);
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      .mission-attribution {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .attribution-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+      .attribution-text {
+      }
+      .attribution-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--cream);
+      }
+      .attribution-role {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 0.1rem;
+      }
+
+      /* ── VALUES SECTION ── */
+      #values {
+        padding: 8rem 5rem;
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      #values::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        opacity: 0.3;
+      }
+
+      .section-intro {
+        max-width: 1300px;
+        margin: 0 auto 5rem;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .section-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        padding-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .section-label::before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .section-intro-right h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+      .section-intro-right h2 em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .section-intro-right p {
+        color: var(--muted2);
+        line-height: 1.8;
+        font-size: 1rem;
+        max-width: 580px;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5px;
+        max-width: 1300px;
+        margin: 0 auto;
+        background: rgba(201, 168, 76, 0.1);
+        border: 1px solid rgba(201, 168, 76, 0.1);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .value-cell {
+        background: var(--dark);
+        padding: 3rem 2.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.4s;
+      }
+      .value-cell::after {
+        content: attr(data-num);
+        position: absolute;
+        bottom: -1rem;
+        right: -0.5rem;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 8rem;
+        color: rgba(201, 168, 76, 0.04);
+        line-height: 1;
+        pointer-events: none;
+        transition: color 0.4s;
+      }
+      .value-cell:hover {
+        background: var(--dark2);
+      }
+      .value-cell:hover::after {
+        color: rgba(201, 168, 76, 0.08);
+      }
+
+      .value-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        color: var(--gold-dark);
+        margin-bottom: 1.2rem;
+      }
+      .value-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .value-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: var(--cream);
+      }
+      .value-desc {
+        font-size: 0.9rem;
+        color: var(--muted2);
+        line-height: 1.8;
+      }
+      .value-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s;
+      }
+      .value-cell:hover .value-bar {
+        transform: scaleX(1);
+      }
+
+      /* ── STORY TIMELINE ── */
+      #story {
+        padding: 8rem 5rem;
+        background: var(--black);
+        position: relative;
+      }
+
+      .story-header {
+        max-width: 1300px;
+        margin: 0 auto 6rem;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+      }
+
+      .timeline {
+        max-width: 1300px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold),
+          var(--gold),
+          transparent
+        );
+        opacity: 0.3;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 4rem;
+        padding: 3rem 0 3rem 3rem;
+        position: relative;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        opacity: 0;
+        transform: translateX(-20px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+      }
+      .timeline-item.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .timeline-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 3.5rem;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--dark);
+        border: 2px solid var(--gold);
+        transition: background 0.3s;
+      }
+      .timeline-item:hover::before {
+        background: var(--gold);
+      }
+
+      .timeline-year {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 3rem;
+        color: rgba(201, 168, 76, 0.25);
+        line-height: 1;
+        padding-top: 0.2rem;
+        transition: color 0.3s;
+      }
+      .timeline-item:hover .timeline-year {
+        color: var(--gold);
+      }
+
+      .timeline-content h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 0.8rem;
+      }
+      .timeline-content p {
+        color: var(--muted2);
+        line-height: 1.8;
+        font-size: 0.95rem;
+        max-width: 600px;
+      }
+      .timeline-tag {
+        display: inline-block;
+        margin-top: 1rem;
+        background: rgba(201, 168, 76, 0.1);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        color: var(--gold);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.8rem;
+        border-radius: 100px;
+      }
+
+      /* ── TEAM ── */
+      #team {
+        padding: 8rem 5rem;
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      #team::after {
+        content: "TEAM";
+        position: absolute;
+        right: -2rem;
+        bottom: 2rem;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 18rem;
+        color: rgba(201, 168, 76, 0.02);
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .team-header {
+        max-width: 1300px;
+        margin: 0 auto 4rem;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .team-intro p {
+        color: var(--muted2);
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .team-card {
+        background: var(--dark2);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 4px;
+        overflow: hidden;
+        transition:
+          transform 0.4s,
+          box-shadow 0.4s;
+      }
+      .team-card:hover {
+        transform: translateY(-6px);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(201, 168, 76, 0.15);
+      }
+
+      .team-photo {
+        height: 200px;
+        position: relative;
+        overflow: hidden;
+      }
+      .team-photo-bg {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        transition: transform 0.5s;
+      }
+      .team-card:hover .team-photo-bg {
+        transform: scale(1.05);
+      }
+
+      .team-photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8, 8, 8, 0.6), transparent);
+      }
+
+      .team-info {
+        padding: 1.5rem;
+      }
+      .team-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+      }
+      .team-role {
+        font-size: 0.78rem;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+      .team-bio {
+        font-size: 0.85rem;
+        color: var(--muted2);
+        line-height: 1.7;
+      }
+
+      /* ── PARTNERS ── */
+      #partners {
+        padding: 6rem 5rem;
+        background: var(--black);
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .partners-label {
+        text-align: center;
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 3rem;
+      }
+      .partners-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4rem;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .partner-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        transition: color 0.3s;
+        cursor: default;
+      }
+      .partner-logo:hover {
+        color: var(--gold-dark);
+      }
+
+      /* ── JOIN CTA ── */
+      #mission-cta {
+        padding: 10rem 5rem;
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-bg-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(8rem, 20vw, 22rem);
+        color: rgba(201, 168, 76, 0.03);
+        line-height: 1;
+        pointer-events: none;
+        letter-spacing: -0.05em;
+        user-select: none;
+      }
+
+      /* Pan-African stripe top */
+      .cta-stripes {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        display: flex;
+      }
+      .cta-stripe {
+        flex: 1;
+      }
+
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .cta-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .cta-eyebrow::before,
+      .cta-eyebrow::after {
+        content: "";
+        flex: 1;
+        max-width: 60px;
+        height: 1px;
+        background: var(--gold-dark);
+      }
+
+      .cta-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 5vw, 5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+      .cta-title em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .cta-body {
+        color: var(--muted2);
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--black);
+        padding: 1.1rem 2.8rem;
+        border-radius: 2px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-gold::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.2) 50%,
+          transparent 100%
+        );
+        transform: translateX(-100%);
+        transition: transform 0.5s;
+      }
+      .btn-gold:hover::after {
+        transform: translateX(100%);
+      }
+      .btn-gold:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        border: 1.5px solid rgba(201, 168, 76, 0.4);
+        color: var(--cream);
+        padding: 1.1rem 2.8rem;
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: translateY(-2px);
+      }
+
+      /* Impact numbers row */
+      .cta-stats {
+        display: flex;
+        gap: 3rem;
+        justify-content: center;
+        padding-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        flex-wrap: wrap;
+      }
+      .cta-stat {
+        text-align: center;
+      }
+      .cta-stat-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--gold);
+        display: block;
+      }
+      .cta-stat-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--black);
+        padding: 4rem 5rem 2rem;
+        border-top: 1px solid rgba(201, 168, 76, 0.08);
+      }
+      .footer-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+      .footer-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.7rem;
+        letter-spacing: 0.12em;
+        color: var(--gold);
+      }
+      .footer-logo span {
+        color: var(--cream);
+      }
+      .footer-tagline {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-top: 0.8rem;
+        max-width: 260px;
+      }
+      .footer-heading {
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--cream);
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+      }
+      .footer-links {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.6rem;
+      }
+      .footer-links a {
+        font-size: 0.87rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-bottom {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-legal {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .pan-flag {
+        display: flex;
+        gap: 0.4rem;
+      }
+      .flag-stripe {
+        width: 18px;
+        height: 4px;
+        border-radius: 2px;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          padding: 1rem 2rem;
+        }
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        #mission-hero {
+          padding: 8rem 2rem 5rem;
+        }
+        .mission-hero-content {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        #values,
+        #story,
+        #team,
+        #mission-cta,
+        #partners {
+          padding: 5rem 2rem;
+        }
+        .section-intro,
+        .story-header,
+        .team-header {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .timeline-item {
+          grid-template-columns: 100px 1fr;
+          gap: 2rem;
+        }
+        .footer-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor">
+      <div class="cursor-dot" id="cursor-dot"></div>
+      <div class="cursor-ring" id="cursor-ring"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="black-business-matters.html"
+        ><span>Black</span> Business Matters</a
+      >
+      <ul class="nav-links">
+        <li><a href="black-business-matters.html#businesses">Directory</a></li>
+        <li><a href="#" class="active">Our Mission</a></li>
+        <li><a href="black-business-matters.html#impact">Impact</a></li>
+        <li><a href="black-business-matters.html#join">Join</a></li>
+      </ul>
+      <a class="nav-cta" href="black-business-matters.html#join"
+        >List Your Business</a
+      >
+    </nav>
+
+    <!-- MISSION HERO -->
+    <section id="mission-hero">
+      <div class="hero-geo">
+        <div class="geo-circle-1"></div>
+        <div class="geo-line"></div>
+        <div class="geo-line"></div>
+      </div>
+      <div class="hero-watermark">MISSION</div>
+      <div class="pan-bg"></div>
+
+      <div class="mission-hero-content">
+        <div class="hero-left">
+          <p class="hero-tag">Our Mission</p>
+          <h1 class="hero-headline">
+            More Than a<br />
+            <em>Directory.</em>
+            <strong>A Movement.</strong>
+          </h1>
+          <p class="hero-body">
+            We exist to dismantle economic inequality by building the most
+            powerful ecosystem for Black entrepreneurship in America —
+            connecting owners, consumers, and capital under one unified mission.
+          </p>
+        </div>
+
+        <div class="hero-right">
+          <div class="mission-statement-card">
+            <p class="mission-quote">
+              "Our mission is to
+              <em>amplify, connect, and accelerate</em> Black-owned businesses
+              by creating the infrastructure, community, and visibility they
+              have always deserved."
+            </p>
+            <div class="mission-attribution">
+              <div class="attribution-avatar">✊🏾</div>
+              <div class="attribution-text">
+                <div class="attribution-name">Dr. Amara Williams</div>
+                <div class="attribution-role">
+                  Founder & Executive Director, Black Business Matters
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section id="values">
+      <div class="section-intro reveal">
+        <p class="section-label">Core Values</p>
+        <div class="section-intro-right">
+          <h2>The principles that <em>guide</em> everything we do</h2>
+          <p>
+            Our values are not decorative. They are the operational framework
+            that shapes every decision we make — from which businesses we
+            feature to how we invest in our community.
+          </p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-cell reveal" data-num="01">
+          <div class="value-num">01</div>
+          <span class="value-icon">✊</span>
+          <h3 class="value-title">Economic Justice</h3>
+          <p class="value-desc">
+            The racial wealth gap is not an accident — it is the product of
+            deliberate policies. We are equally deliberate in reversing it, one
+            business and one dollar at a time.
+          </p>
+          <div class="value-bar"></div>
+        </div>
+        <div class="value-cell reveal reveal-delay-1" data-num="02">
+          <div class="value-num">02</div>
+          <span class="value-icon">🌍</span>
+          <h3 class="value-title">Community First</h3>
+          <p class="value-desc">
+            Every feature we build, every partnership we forge, and every dollar
+            we spend is evaluated against a single question: does this serve our
+            community?
+          </p>
+          <div class="value-bar"></div>
+        </div>
+        <div class="value-cell reveal reveal-delay-2" data-num="03">
+          <div class="value-num">03</div>
+          <span class="value-icon">💡</span>
+          <h3 class="value-title">Radical Visibility</h3>
+          <p class="value-desc">
+            Black excellence has always existed. We make it impossible to
+            ignore. Our platform is a spotlight, not a favor — a platform for
+            brilliance that was always there.
+          </p>
+          <div class="value-bar"></div>
+        </div>
+        <div class="value-cell reveal" data-num="04">
+          <div class="value-num">04</div>
+          <span class="value-icon">🔗</span>
+          <h3 class="value-title">Connected Wealth</h3>
+          <p class="value-desc">
+            Isolated success is fragile. We build networks of mutual investment,
+            collaboration, and mentorship that compound individual wins into
+            collective prosperity.
+          </p>
+          <div class="value-bar"></div>
+        </div>
+        <div class="value-cell reveal reveal-delay-1" data-num="05">
+          <div class="value-num">05</div>
+          <span class="value-icon">📚</span>
+          <h3 class="value-title">Generational Legacy</h3>
+          <p class="value-desc">
+            We are building for our children's children. The businesses we
+            support today are the institutions, landmarks, and employers of
+            tomorrow's community.
+          </p>
+          <div class="value-bar"></div>
+        </div>
+        <div class="value-cell reveal reveal-delay-2" data-num="06">
+          <div class="value-num">06</div>
+          <span class="value-icon">🛡️</span>
+          <h3 class="value-title">Unwavering Pride</h3>
+          <p class="value-desc">
+            We do not apologize for centering Blackness. This platform is built
+            with love, unapologetically for and by the Black community, and we
+            wear that with pride.
+          </p>
+          <div class="value-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY TIMELINE -->
+    <section id="story">
+      <div class="story-header reveal">
+        <p class="section-label">Our Story</p>
+        <div>
+          <h2
+            style="
+              font-family: &quot;Cormorant Garamond&quot;, serif;
+              font-size: clamp(2.2rem, 4vw, 3.5rem);
+              font-weight: 700;
+              line-height: 1.1;
+              margin-bottom: 1rem;
+            "
+          >
+            Born from
+            <em style="color: var(--gold); font-style: italic">necessity,</em
+            ><br />built with purpose
+          </h2>
+          <p
+            style="
+              color: var(--muted2);
+              line-height: 1.8;
+              max-width: 600px;
+              font-size: 0.95rem;
+            "
+          >
+            Every movement has an origin. Ours began in 2020, at the
+            intersection of grief and determination — a community demanding more
+            than solidarity, demanding economic action.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-content">
+            <h3>The Spark: A Community in Crisis</h3>
+            <p>
+              In the wake of 2020's reckoning, founder Dr. Amara Williams saw
+              "support Black businesses" trending online — but no infrastructure
+              to back it up. She launched BBM as a simple Google Doc of 50
+              Black-owned businesses in Atlanta. Within 48 hours, it had 20,000
+              views.
+            </p>
+            <span class="timeline-tag">Founded</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-content">
+            <h3>Building the Platform</h3>
+            <p>
+              With seed funding from a coalition of Black investors and
+              community grants, we launched our full digital platform. Within
+              six months, 800 businesses had listed their profiles and our
+              community had driven over $400,000 in verified revenue to them.
+            </p>
+            <span class="timeline-tag">Platform Launch</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-content">
+            <h3>Expanding Nationally</h3>
+            <p>
+              We expanded from Atlanta to 12 major U.S. cities, launching
+              city-level community leads and partnering with local Black
+              chambers of commerce, HBCUs, and business associations to deepen
+              our roots in each market.
+            </p>
+            <span class="timeline-tag">National Expansion</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-content">
+            <h3>The BBM Fund: Capital for Builders</h3>
+            <p>
+              We launched the BBM Micro-Grant Fund, distributing $280,000 in
+              grants to 112 early-stage Black entrepreneurs. We also introduced
+              our mentorship matching program, pairing emerging founders with
+              established business leaders.
+            </p>
+            <span class="timeline-tag">Funding Launch</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h3>4,200+ Businesses & Growing</h3>
+            <p>
+              Today, Black Business Matters is the largest platform of its kind
+              in the United States. With 4,200+ listed businesses across 38
+              cities and 180,000 community members, we have helped generate over
+              $2.1 million in community revenue — and we are just getting
+              started.
+            </p>
+            <span class="timeline-tag">Milestone Reached</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team">
+      <div class="team-header reveal">
+        <div>
+          <p class="section-label">The Team</p>
+          <h2
+            style="
+              font-family: &quot;Cormorant Garamond&quot;, serif;
+              font-size: clamp(2rem, 3.5vw, 3rem);
+              font-weight: 700;
+              line-height: 1.1;
+            "
+          >
+            Built by the<br /><em style="color: var(--gold); font-style: italic"
+              >community</em
+            >
+          </h2>
+        </div>
+        <div class="team-intro">
+          <p>
+            We are entrepreneurs, creatives, technologists, and advocates —
+            bound by a shared belief that Black economic power is not just
+            possible, it is inevitable. Meet the people driving it forward.
+          </p>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <div
+              class="team-photo-bg"
+              style="background: linear-gradient(135deg, #1a0a2a, #3a1a5a)"
+            >
+              👩🏾‍💼
+            </div>
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Dr. Amara Williams</div>
+            <div class="team-role">Founder & CEO</div>
+            <p class="team-bio">
+              Former economist turned activist entrepreneur. Holds a PhD in
+              Community Economics from Howard University.
+            </p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-photo">
+            <div
+              class="team-photo-bg"
+              style="background: linear-gradient(135deg, #0a1a1a, #1a3a2a)"
+            >
+              👨🏿‍💻
+            </div>
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Marcus J. Thomas</div>
+            <div class="team-role">Chief Technology Officer</div>
+            <p class="team-bio">
+              Full-stack engineer and open-source contributor. Previously led
+              engineering teams at two Black-founded unicorns.
+            </p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-photo">
+            <div
+              class="team-photo-bg"
+              style="background: linear-gradient(135deg, #1a0a0a, #3a1a0a)"
+            >
+              👩🏽‍🎨
+            </div>
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Zuri Adeyemi</div>
+            <div class="team-role">Creative Director</div>
+            <p class="team-bio">
+              Award-winning brand designer whose work has been featured in Fast
+              Company and the NMAAHC permanent collection.
+            </p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-3">
+          <div class="team-photo">
+            <div
+              class="team-photo-bg"
+              style="background: linear-gradient(135deg, #0a0f1a, #1a2a3a)"
+            >
+              👨🏾‍⚖️
+            </div>
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Devon Carter, Esq.</div>
+            <div class="team-role">Head of Partnerships</div>
+            <p class="team-bio">
+              Serial networker and former corporate attorney who has brokered
+              over 200 community-to-capital partnerships.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners">
+      <p class="partners-label reveal">
+        Trusted by communities & organizations nationwide
+      </p>
+      <div class="partners-row reveal">
+        <span class="partner-logo">Urban League</span>
+        <span class="partner-logo">NAACP</span>
+        <span class="partner-logo">100 Black Men</span>
+        <span class="partner-logo">HBCU Connect</span>
+        <span class="partner-logo">National MBDA</span>
+        <span class="partner-logo">SBA</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="mission-cta">
+      <div class="cta-stripes">
+        <div class="cta-stripe" style="background: var(--red)"></div>
+        <div class="cta-stripe" style="background: var(--black)"></div>
+        <div class="cta-stripe" style="background: var(--green)"></div>
+      </div>
+      <div class="cta-bg-text">RISE</div>
+
+      <div class="cta-inner reveal">
+        <p class="cta-eyebrow">Join the Movement</p>
+        <h2 class="cta-title">Be Part of the <em>Legacy</em></h2>
+        <p class="cta-body">
+          Whether you are a business owner ready to be seen, a consumer
+          committed to spending with intention, or an investor ready to back the
+          next generation — your place is here.
+        </p>
+        <div class="cta-buttons">
+          <a href="black-business-matters.html#join" class="btn-gold"
+            >List My Business — Free</a
+          >
+          <a href="black-business-matters.html#businesses" class="btn-ghost"
+            >Explore the Directory</a
+          >
+        </div>
+        <div class="cta-stats">
+          <div class="cta-stat">
+            <span class="cta-stat-num">4,200+</span>
+            <span class="cta-stat-label">Businesses</span>
+          </div>
+          <div class="cta-stat">
+            <span class="cta-stat-num">$2.1M</span>
+            <span class="cta-stat-label">Revenue Driven</span>
+          </div>
+          <div class="cta-stat">
+            <span class="cta-stat-num">180K</span>
+            <span class="cta-stat-label">Members</span>
+          </div>
+          <div class="cta-stat">
+            <span class="cta-stat-num">38</span>
+            <span class="cta-stat-label">Cities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-row">
+        <div>
+          <div class="footer-logo"><span>Black</span> Business Matters</div>
+          <p class="footer-tagline">
+            The premier platform amplifying Black entrepreneurship, one
+            community at a time.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Directory</p>
+          <ul class="footer-links">
+            <li><a href="#">Food & Dining</a></li>
+            <li><a href="#">Beauty & Wellness</a></li>
+            <li><a href="#">Tech & Media</a></li>
+            <li><a href="#">Fashion</a></li>
+            <li><a href="#">Legal & Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Company</p>
+          <ul class="footer-links">
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">The Team</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-links">
+            <li><a href="#">Grants & Funding</a></li>
+            <li><a href="#">Mentorship</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Newsletter</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">
+          © 2025 Black Business Matters. All rights reserved.
+        </p>
+        <div class="pan-flag">
+          <div class="flag-stripe" style="background: var(--red)"></div>
+          <div
+            class="flag-stripe"
+            style="background: #222; border: 1px solid #333"
+          ></div>
+          <div class="flag-stripe" style="background: var(--green)"></div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ── CUSTOM CURSOR ──
+      const dot = document.getElementById("cursor-dot");
+      const ring = document.getElementById("cursor-ring");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+      });
+
+      function animCursor() {
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(animCursor);
+      }
+      animCursor();
+
+      // ── SCROLL REVEAL ──
+      const reveals = document.querySelectorAll(".reveal, .timeline-item");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((r) => io.observe(r));
+
+      // ── PARALLAX WATERMARK ──
+      const watermark = document.querySelector(".hero-watermark");
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (watermark) watermark.style.transform = `translateY(${y * 0.2}px)`;
+      });
+    </script>
+  </body>
+</html>
